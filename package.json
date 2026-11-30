@@ -20,7 +20,7 @@
   "devDependencies": {
     "actionlint": "^2.0.6",
     "braces": "file:./templates/automatic-release/sympress-bounded-braces-1.0.0.tgz",
-    "markdownlint-cli2": "^0.24.1",
+    "markdownlint-cli2": "^0.24.2",
     "yaml": "^2.9.1"
   },
   "overrides": {
