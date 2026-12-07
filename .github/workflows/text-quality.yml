@@ -85,7 +85,7 @@ jobs:
 
       - name: Run CSpell
         if: ${{ inputs.run_cspell }}
-        uses: streetsidesoftware/cspell-action@ce1816e4ce36532956ac6e983737392774b6e169 # v9.2.0
+        uses: streetsidesoftware/cspell-action@6775881c37fa4d293f36b318316d59d03c839b39 # v9.3.0
         with:
           files: ${{ inputs.cspell_files }}
           config: ${{ inputs.cspell_config }}
@@ -109,7 +109,7 @@ jobs:
           persist-credentials: false
 
       - name: Run grammar review
-        uses: reviewdog/action-languagetool@afd06e9b0f782c9562c92efffb66a49c09b2b4f4 # v1.23.0
+        uses: reviewdog/action-languagetool@7d3a8b5e6ca46585fc7cdbf9fee76ad359216953 # v1.24.0
         with:
           github_token: ${{ github.token }}
           reporter: github-pr-check
