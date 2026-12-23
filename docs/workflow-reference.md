@@ -51,7 +51,7 @@ Prefer `wordpress-archive.yml` unless the project truly needs a build branch.
 | `allow_custom_command` | Focused PHP and JavaScript | Allows explicit shell command override. |
 | `allow_custom_commands` | DDEV Playwright | Allows command overrides. |
 | `allow_custom_deploy_command` | Deploy | Allows non-default Deployer command. |
-| `allow_ssh_keyscan` | Deploy | Allows trust-on-first-use host key scan. |
+| `allow_ssh_keyscan` | Deploy | No effect; kept for compatibility. `SSH_KNOWN_HOSTS` is required. |
 | `allow_github_ssh_keyscan` | Build and distribute | Allows trust-on-first-use for GitHub SSH push. |
 | `allow_unpinned_node_install` | Node, archive, build, Playwright | Allows `npm install` when no lockfile exists. |
 | `artifact_allowed_env_files` | Archive, build | Allows selected `.env*` files into artifacts. |
