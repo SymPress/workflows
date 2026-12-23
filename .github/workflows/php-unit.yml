@@ -171,17 +171,17 @@ jobs:
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+test:unit[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+test:unit[[:space:]]' <<< "$(composer run-script --list)"; then
             composer test:unit
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+test[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+test[[:space:]]' <<< "$(composer run-script --list)"; then
             composer test
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+tests[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+tests[[:space:]]' <<< "$(composer run-script --list)"; then
             composer tests
             exit 0
           fi
