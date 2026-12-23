@@ -104,14 +104,15 @@ Secrets:
 | Secret | Description |
 | --- | --- |
 | `COMPOSER_AUTH_JSON` | Composer auth JSON for private packages. |
-| `SSH_KEY` | Optional read-only deploy key for private Git dependencies. |
+| `SSH_KEY` | Optional read-only deploy key for private Composer dependencies. |
 | `SSH_KNOWN_HOSTS` | Pinned host keys; required when `SSH_KEY` is supplied. |
 | `NPM_REGISTRY_TOKEN` | npm registry token for package builds. |
 | `ENV_VARS` | JSON object or array of `{ "name": "...", "value": "..." }`. |
 | `WORDFENCE_API_KEY` | Wordfence Intelligence API key for WordPress plugin audits. |
 
-SSH credentials are written only to private files in the job's temporary directory
-and removed even when QA fails. Host verification is strict; no host-key scan or
+SSH credentials are written only to private files in the job's temporary directory.
+They are removed right after `composer install`, before builds, tests and project
+scripts run, and also when QA fails. Host verification is strict; no host-key scan or
 personal GitHub token is required. Repository-scoped deploy keys should grant read
 access only to the dependency repository. Forward both SSH secrets explicitly
 from the caller, as in `examples/sympress-package-qa.yml`.

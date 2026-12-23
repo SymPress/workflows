@@ -638,6 +638,9 @@ jobs:
           if [ "${UPDATE_DEPENDENCIES:-false}" != "true" ]; then
             # shellcheck disable=SC2086
             composer install $COMPOSER_OPTIONS
+            # Tests, builds and project scripts run from here on and never need the deploy key.
+            rm -f "$RUNNER_TEMP/composer-deploy-key" "$RUNNER_TEMP/composer-known-hosts"
+            unset GIT_SSH_COMMAND
           fi
 
           if [ "${RUN_SYMPRESS_RUNTIME:-false}" = "true" ]; then
