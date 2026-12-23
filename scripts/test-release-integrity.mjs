@@ -146,6 +146,27 @@ try {
   assert.notEqual(run('deploy', 'Verify the deployment archive before extraction', verification).status, 0);
   assert(!readFileSync(archive).equals(readFileSync(path.join(runner, 'release.tgz'))));
   assert.equal(spawnSync('test', ['-e', ghArgs]).status, 1, 'Tampering must fail before signature lookup or extraction');
+  // The signature must cover the package content: the manifest only names the checksum file.
+  for (const file of ['build-and-distribute', 'wordpress-archive']) {
+    const steps = parseDocument(readFileSync(`.github/workflows/${file}.yml`, 'utf8')).toJS().jobs['artifact-attestation'].steps;
+    const subjects = path.join(root, `attest-${file}`);
+    const packageDirectory = path.join(subjects, 'attestation-subject/plugin');
+    mkdirSync(packageDirectory, { recursive: true });
+    writeFileSync(path.join(packageDirectory, 'plugin.php'), 'original');
+    writeFileSync(path.join(packageDirectory, 'artifact-manifest.json'), '{}');
+    const checksum = createHash('sha256').update('original').digest('hex');
+    writeFileSync(path.join(packageDirectory, 'artifact-sha256sums.txt'), `${checksum}  ./plugin.php\n`);
+    const output = path.join(subjects, 'output');
+    const locate = () => spawnSync('bash', ['-c', steps.find(step => step.id === 'manifest').run], {
+      cwd: subjects, env: { ...process.env, GITHUB_OUTPUT: output }, encoding: 'utf8', timeout: 60000,
+    });
+    assert.equal(locate().status, 0);
+    assert.match(readFileSync(output, 'utf8'), /^checksums=attestation-subject\/plugin\/artifact-sha256sums\.txt$/m);
+    const subject = steps.find(step => step.uses?.startsWith('actions/attest-build-provenance@')).with['subject-path'];
+    assert.deepEqual(subject.trim().split('\n'), ['${{ steps.manifest.outputs.path }}', '${{ steps.manifest.outputs.checksums }}']);
+    writeFileSync(path.join(packageDirectory, 'plugin.php'), 'changed');
+    assert.notEqual(locate().status, 0, `${file} must not sign content that differs from its checksums`);
+  }
   console.log('Passed installed SBOM, archive/attestation integrity, isolated trusted deployment execution and traversal/symlink tampering contracts.');
 } finally {
   rmSync(root, { recursive: true, force: true });

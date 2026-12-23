@@ -71,8 +71,9 @@ This is expected. Real `.env` files are blocked by default. Add `.env` to
 
 `artifact_attestation: true` requires `artifact_manifest: true`, plus caller
 permissions `actions: read`, `attestations: write`, and `id-token: write`. The
-attestation job downloads the generated artifact and attests exactly one
-`artifact-manifest.json`.
+attestation job downloads the generated artifact, expects exactly one
+`artifact-manifest.json`, and stops if a file differs from
+`artifact-sha256sums.txt`.
 
 ## Deploy Fails On Known Hosts
 

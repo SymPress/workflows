@@ -46,9 +46,9 @@ Set `artifact_secret_scan: false` only for a documented false positive in a
 trusted release path.
 
 Set `artifact_attestation: true` to create a GitHub Artifact Attestation for
-`artifact-manifest.json`. The caller job must grant `actions: read`,
-`attestations: write`, and `id-token: write`, and `artifact_manifest` must stay
-enabled.
+`artifact-manifest.json` and `artifact-sha256sums.txt`. The caller job must
+grant `actions: read`, `attestations: write`, and `id-token: write`, and
+`artifact_manifest` must stay enabled.
 
 `pre_script` is disabled by default. Set `allow_inline_scripts: true` only when
 the caller repository is trusted.

@@ -44,10 +44,11 @@ Set `artifact_manifest: false` only when a downstream packaging system requires
 an exact legacy artifact shape.
 
 For stronger provenance, set `artifact_attestation: true`. The workflow creates
-a GitHub Artifact Attestation for `artifact-manifest.json`; the manifest then
-anchors the artifact checksums. Caller jobs must grant `actions: read`,
-`attestations: write`, and `id-token: write`, and `artifact_manifest` must
-remain enabled.
+a GitHub Artifact Attestation for `artifact-manifest.json` and
+`artifact-sha256sums.txt`. To verify a package, run `gh attestation verify` on the
+checksum file and then `sha256sum --check artifact-sha256sums.txt`. Caller jobs
+must grant `actions: read`, `attestations: write`, and `id-token: write`, and
+`artifact_manifest` must remain enabled.
 
 ## Shell Inputs
 

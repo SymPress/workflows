@@ -64,9 +64,9 @@ patterns. Disable `artifact_manifest` or `artifact_secret_scan` only for a
 documented trusted release exception.
 
 Set `artifact_attestation: true` to create a GitHub Artifact Attestation for
-the generated `artifact-manifest.json`. The caller job must grant
-`actions: read`, `attestations: write`, and `id-token: write`, and
-`artifact_manifest` must stay enabled.
+the generated `artifact-manifest.json` and `artifact-sha256sums.txt`. The caller
+job must grant `actions: read`, `attestations: write`, and `id-token: write`,
+and `artifact_manifest` must stay enabled.
 
 `pre_script` is disabled by default. Set `allow_inline_scripts: true` only when
 the caller repository is trusted.
