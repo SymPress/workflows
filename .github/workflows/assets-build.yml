@@ -261,7 +261,7 @@ jobs:
           ASSET_COMPILER_ARGS: ${{ inputs.asset_compiler_args }}
         run: |
           set -euo pipefail
-          if composer run-script --list | grep -Eq '^[[:space:]]+compile-assets[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+compile-assets[[:space:]]' <<< "$(composer run-script --list)"; then
             # shellcheck disable=SC2086
             composer compile-assets $ASSET_COMPILER_ARGS
           else

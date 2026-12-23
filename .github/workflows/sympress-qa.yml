@@ -474,7 +474,7 @@ jobs:
 
           has_script() {
             local script="$1"
-            composer run-script --list | grep -Eq "^[[:space:]]+${script}[[:space:]]"
+            grep -Eq "^[[:space:]]+${script}[[:space:]]" <<< "$(composer run-script --list)"
           }
 
           install_node_dependencies() {

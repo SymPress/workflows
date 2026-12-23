@@ -145,22 +145,22 @@ jobs:
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+cs:analyze[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+cs:analyze[[:space:]]' <<< "$(composer run-script --list)"; then
             composer cs:analyze
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+phpstan[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+phpstan[[:space:]]' <<< "$(composer run-script --list)"; then
             composer phpstan
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+stan[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+stan[[:space:]]' <<< "$(composer run-script --list)"; then
             composer stan
             exit 0
           fi
 
-          if composer run-script --list | grep -Eq '^[[:space:]]+static-analysis[[:space:]]'; then
+          if grep -Eq '^[[:space:]]+static-analysis[[:space:]]' <<< "$(composer run-script --list)"; then
             composer static-analysis
             exit 0
           fi
