@@ -33,7 +33,7 @@ on:
         default: false
         required: false
       allow_ssh_keyscan:
-        description: Allow ssh-keyscan fallback when SSH_KNOWN_HOSTS is not provided.
+        description: Has no effect; kept for compatibility. Deployments always require SSH_KNOWN_HOSTS.
         type: boolean
         default: false
         required: false

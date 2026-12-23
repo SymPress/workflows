@@ -77,8 +77,8 @@ attestation job downloads the generated artifact, expects exactly one
 
 ## Deploy Fails On Known Hosts
 
-Prefer `SSH_KNOWN_HOSTS` with the deployment host key. Set
-`allow_ssh_keyscan: true` only when trust-on-first-use behavior is acceptable.
+Set `SSH_KNOWN_HOSTS` to the verified key of the deployment host. The secret is
+required; `allow_ssh_keyscan` has no effect.
 
 ## Build Branch SSH Push Fails
 
