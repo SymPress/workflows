@@ -120,6 +120,14 @@ exit "\${UPDATE_EXIT:-0}"`);
   assert.equal(run(qa.run, updateFlags).status, 1, 'Canary QA must reject residual fetch key files');
   rmSync(path.join(root, 'composer-deploy-key'));
   checks += 2;
+  // Project code runs right after the install, so the deploy key must be gone by then.
+  executable(path.join(root, 'fake-bin/composer'), `
+if [ "$1" = install ]; then test -f "$RUNNER_TEMP/composer-deploy-key" && test -n "\${GIT_SSH_COMMAND:-}" || exit 94; exit 0; fi
+test ! -e "$RUNNER_TEMP/composer-deploy-key" && test ! -e "$RUNNER_TEMP/composer-known-hosts" && test -z "\${GIT_SSH_COMMAND:-}" || exit 95`);
+  writeFileSync(path.join(root, 'composer-deploy-key'), 'private-key-probe');
+  writeFileSync(path.join(root, 'composer-known-hosts'), 'private-host-probe');
+  assert.equal(run(qa.run, { ...updateFlags, UPDATE_DEPENDENCIES: 'false', RUN_AUDIT: 'true', GIT_SSH_COMMAND: 'private-command' }).status, 0, 'QA must drop the Composer SSH key after the install');
+  checks++;
   // Execute discovery with PHP when available, including consumer exclusions and
   // extensions declared by ordinary library packages. Keep fetch secrets absent.
   if (spawnSync('php', ['--version']).status === 0) {
