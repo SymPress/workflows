@@ -981,9 +981,17 @@ jobs:
             printf 'Manifest candidate: %s\n' "${manifests[@]}"
             exit 1
           fi
-          printf 'path=%s\n' "${manifests[0]}" >> "$GITHUB_OUTPUT"
+          # The manifest only names the checksum file, so sign both: the checksums cover the package content.
+          directory="$(dirname "${manifests[0]}")"
+          (cd "$directory" && sha256sum --check --strict --quiet artifact-sha256sums.txt)
+          {
+            printf 'path=%s\n' "${manifests[0]}"
+            printf 'checksums=%s\n' "$directory/artifact-sha256sums.txt"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Attest artifact manifest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ steps.manifest.outputs.path }}
+          subject-path: |
+            ${{ steps.manifest.outputs.path }}
+            ${{ steps.manifest.outputs.checksums }}
